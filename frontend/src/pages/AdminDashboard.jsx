@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_URL } from '../config';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 
@@ -18,7 +19,7 @@ const AdminDashboard = () => {
 
   const fetchCourses = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/courses');
+      const response = await fetch(`${API_URL}/api/courses`);
       const data = await response.json();
       setCourses(Array.isArray(data) ? data : []);
     } catch (error) {
@@ -35,8 +36,8 @@ const AdminDashboard = () => {
     setMessage(null);
 
     const url = editId
-      ? `http://localhost:5000/api/courses/${editId}`
-      : 'http://localhost:5000/api/courses';
+      ? `${API_URL}/api/courses/${editId}`
+      : `${API_URL}/api/courses`;
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -82,7 +83,7 @@ const AdminDashboard = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this course?')) return;
     try {
-      const response = await fetch(`http://localhost:5000/api/courses/${id}`, {
+      const response = await fetch(`${API_URL}/api/courses/${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${user.token}` },
       });

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_URL } from '../config';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 
@@ -15,7 +16,7 @@ const StudentDashboard = () => {
 
   const fetchMyEnrollments = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/enrollments', {
+      const response = await fetch(`${API_URL}/api/enrollments`, {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       const data = await response.json();

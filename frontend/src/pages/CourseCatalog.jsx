@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_URL } from '../config';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 
@@ -16,7 +17,7 @@ const CourseCatalog = () => {
 
   const fetchCourses = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/courses');
+      const response = await fetch(`${API_URL}/api/courses`);
       const data = await response.json();
       setCourses(Array.isArray(data) ? data : []);
     } catch (error) {
@@ -28,7 +29,7 @@ const CourseCatalog = () => {
     setEnrollingId(courseId);
     setMessage(null);
     try {
-      const response = await fetch('http://localhost:5000/api/enrollments', {
+      const response = await fetch(`${API_URL}/api/enrollments`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
