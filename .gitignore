@@ -1,0 +1,15 @@
+# Root-level safety net — covers both frontend and backend
+node_modules/
+
+# Environment files — NEVER commit
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
